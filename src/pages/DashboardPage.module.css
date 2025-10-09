@@ -1,0 +1,101 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-neutral-900) 0%, var(--color-dark-bg) 100%);
+  position: relative;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 10% 20%, var(--color-primary-glow) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--color-primary-glow) 0%, transparent 40%);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.main {
+  padding: var(--spacing-2xl) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.welcome {
+  font-size: var(--font-size-2xl);
+  background: linear-gradient(135deg, var(--color-silver-light) 0%, var(--color-silver) 50%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-xl);
+  font-weight: 700;
+}
+
+.accountsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.loading {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--color-silver);
+  font-size: var(--font-size-lg);
+}
+
+.error {
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, rgba(230, 57, 70, 0.15), rgba(193, 18, 31, 0.15));
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary-light);
+  border-radius: var(--radius-md);
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  box-shadow: 0 0 15px var(--color-primary-glow);
+}
+
+.transferSection {
+  margin-top: var(--spacing-2xl);
+}
+
+.placeholder {
+  padding: var(--spacing-xl);
+  background: rgba(192, 192, 192, 0.05);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-silver);
+  text-align: center;
+  border: 1px solid rgba(192, 192, 192, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .accountsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .main {
+    padding: var(--spacing-lg) 0;
+  }
+
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}

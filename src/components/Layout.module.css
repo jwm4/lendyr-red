@@ -1,0 +1,39 @@
+/**
+ * Layout Styles
+ *
+ * Grid-based layout for authenticated pages:
+ * - Header at top
+ * - Navigation below header (will be added in US1)
+ * - Main content fills remaining space
+ *
+ * Dark theme consistent with existing design.
+ */
+
+.layout {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--color-neutral-900) 0%,
+    var(--color-dark-bg) 100%
+  );
+}
+
+.main {
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 320px) {
+  .main {
+    padding: var(--spacing-sm);
+  }
+}

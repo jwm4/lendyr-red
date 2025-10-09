@@ -1,0 +1,90 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-neutral-900) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 30%, var(--color-primary-glow) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, var(--color-primary-glow) 0%, transparent 50%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+  padding: var(--spacing-2xl);
+  background: linear-gradient(135deg, var(--color-dark-surface) 0%, var(--color-dark-elevated) 100%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg), 0 0 40px var(--color-primary-glow);
+  border: 1px solid rgba(230, 57, 70, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  margin: 0 auto var(--spacing-lg);
+  filter: drop-shadow(0 0 15px var(--color-primary-glow));
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px var(--color-primary-glow));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px var(--color-primary-glow));
+  }
+}
+
+.title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-silver-light) 0%, var(--color-silver) 50%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-silver);
+  margin-bottom: 0;
+  font-weight: 300;
+}
+
+.disclaimer {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+.disclaimerText {
+  font-size: var(--font-size-sm);
+  color: var(--color-silver-dark);
+  text-align: center;
+  margin: 0;
+  font-weight: 300;
+}

@@ -1,0 +1,133 @@
+.header {
+  background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-dark-surface) 100%);
+  border-bottom: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-md), var(--shadow-glow-subtle);
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  opacity: 0.5;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.logoImage {
+  height: 50px;
+  width: auto;
+  filter: drop-shadow(0 0 8px var(--color-primary-glow));
+  transition: filter var(--transition-base);
+}
+
+.logoImage:hover {
+  filter: drop-shadow(0 0 12px var(--color-primary-glow));
+}
+
+.logoText {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-silver-light) 0%, var(--color-silver) 50%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.greeting {
+  color: var(--color-silver-light);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+}
+
+.logoutButton {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.logoutButton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  transform: translate(-50%, -50%);
+  transition: width var(--transition-base), height var(--transition-base);
+  z-index: -1;
+}
+
+.logoutButton:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.logoutButton:hover {
+  color: white;
+  box-shadow: var(--shadow-glow-red);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .greeting {
+    display: none;
+  }
+
+  .userSection {
+    gap: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .logoImage {
+    height: 40px;
+  }
+
+  .logoText {
+    font-size: var(--font-size-lg);
+  }
+
+  .logoutButton {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}

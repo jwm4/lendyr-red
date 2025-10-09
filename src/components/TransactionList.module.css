@@ -1,0 +1,270 @@
+/**
+ * TransactionList Styles
+ *
+ * Dark theme table layout for transaction history:
+ * - Responsive table design
+ * - Color-coded debits (red) and credits (green)
+ * - Alternating row colors for readability
+ * - Monospace fonts for amounts
+ */
+
+.container {
+  width: 100%;
+  margin-top: var(--spacing-xl);
+}
+
+.title {
+  font-size: 1.5rem;
+  color: var(--color-silver-light);
+  margin-bottom: var(--spacing-md);
+  font-weight: 600;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    var(--color-dark-surface) 0%,
+    var(--color-dark-elevated) 100%
+  );
+  box-shadow: var(--shadow-md), 0 0 20px var(--color-primary-glow);
+  border: 1px solid rgba(230, 57, 70, 0.2);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.headerCell {
+  padding: var(--spacing-md) var(--spacing-lg);
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-silver);
+  background: rgba(230, 57, 70, 0.1);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.headerCell[align="right"] {
+  text-align: right;
+}
+
+.row {
+  transition: background-color var(--transition-fast);
+}
+
+.row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.row:hover {
+  background: rgba(230, 57, 70, 0.05);
+}
+
+.cell {
+  padding: var(--spacing-md) var(--spacing-lg);
+  color: var(--color-silver);
+  border-bottom: 1px solid rgba(192, 192, 192, 0.1);
+}
+
+.dateContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.date {
+  font-size: 0.95rem;
+  color: var(--color-silver-light);
+  font-weight: 500;
+}
+
+.time {
+  font-size: 0.75rem;
+  color: var(--color-silver-dark);
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--color-silver-light);
+  display: block;
+}
+
+.category {
+  display: inline-block;
+  margin-top: var(--spacing-xs);
+  padding: 2px 8px;
+  background: rgba(192, 192, 192, 0.1);
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  color: var(--color-silver-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.amountCell,
+.balanceCell {
+  text-align: right;
+  font-family: 'Courier New', 'Courier', monospace;
+  font-weight: 600;
+}
+
+.debit {
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+
+.credit {
+  color: #52B788;
+  font-size: 1rem;
+}
+
+.balance {
+  color: var(--color-silver-light);
+  font-size: 0.95rem;
+}
+
+.empty {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  background: linear-gradient(
+    135deg,
+    var(--color-dark-surface) 0%,
+    var(--color-dark-elevated) 100%
+  );
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(192, 192, 192, 0.1);
+}
+
+.emptyMessage {
+  font-size: 1.2rem;
+  color: var(--color-silver-light);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.emptySubtext {
+  font-size: 0.95rem;
+  color: var(--color-silver-dark);
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .headerCell,
+  .cell {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .date {
+    font-size: 0.85rem;
+  }
+
+  .time {
+    font-size: 0.7rem;
+  }
+
+  .description {
+    font-size: 0.85rem;
+  }
+
+  .debit,
+  .credit {
+    font-size: 0.9rem;
+  }
+
+  .balance {
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile (480px and below) - Stack layout */
+@media (max-width: 480px) {
+  .tableWrapper {
+    border-radius: 0;
+  }
+
+  .table,
+  .table thead,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .row {
+    margin-bottom: var(--spacing-md);
+    border: 1px solid rgba(192, 192, 192, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+  }
+
+  .cell {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-xs) 0;
+    border: none;
+  }
+
+  .cell::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--color-silver);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .amountCell,
+  .balanceCell {
+    text-align: right;
+  }
+
+  .dateContainer {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+  }
+}
+
+/* Accessibility: High contrast mode */
+@media (prefers-contrast: high) {
+  .debit {
+    color: #FF4444;
+    font-weight: 700;
+  }
+
+  .credit {
+    color: #44FF44;
+    font-weight: 700;
+  }
+
+  .row:hover {
+    background: rgba(230, 57, 70, 0.15);
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}

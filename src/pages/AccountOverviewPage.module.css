@@ -1,0 +1,120 @@
+/**
+ * Account Overview Page Styles
+ *
+ * Dark theme layout for account overview:
+ * - Welcome section with gradient text
+ * - Responsive grid for account cards
+ * - Loading and empty states
+ */
+
+.page {
+  min-height: 100%;
+  width: 100%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) 0;
+}
+
+.welcome {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-silver-light) 0%,
+    var(--color-silver) 50%,
+    var(--color-primary) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--color-silver);
+  margin-bottom: var(--spacing-xl);
+}
+
+.accountGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.accountCardWrapper {
+  /* Wrapper for individual account cards */
+  transition: transform var(--transition-base);
+}
+
+.loading,
+.empty {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  color: var(--color-silver);
+  font-size: 1.2rem;
+}
+
+.empty h2 {
+  color: var(--color-silver-light);
+  margin-bottom: var(--spacing-md);
+}
+
+.empty p {
+  color: var(--color-silver-dark);
+}
+
+/* Responsive Design */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .welcome {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .accountGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .container {
+    padding: var(--spacing-lg) 0;
+  }
+}
+
+/* Mobile (320px and below) */
+@media (max-width: 320px) {
+  .welcome {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .accountGrid {
+    gap: var(--spacing-sm);
+  }
+
+  .container {
+    padding: var(--spacing-md) 0;
+  }
+}
+
+/* Accessibility: High contrast mode */
+@media (prefers-contrast: high) {
+  .welcome,
+  .subtitle {
+    font-weight: 700;
+  }
+}

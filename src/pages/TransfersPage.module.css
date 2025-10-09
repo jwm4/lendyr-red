@@ -1,0 +1,218 @@
+/**
+ * Transfers Page Styles
+ *
+ * Dark theme layout for dedicated transfers page:
+ * - Centered layout with max-width
+ * - Page header with gradient text
+ * - Transfer form section
+ * - Success message section with links
+ * - Help section
+ */
+
+.page {
+  min-height: 100%;
+  width: 100%;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) 0;
+}
+
+/* Header Section */
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  background: linear-gradient(
+    135deg,
+    var(--color-silver-light) 0%,
+    var(--color-silver) 50%,
+    var(--color-primary) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--color-silver);
+  line-height: 1.6;
+}
+
+/* Success Section */
+.successSection {
+  margin-bottom: var(--spacing-xl);
+}
+
+.viewLinks {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  margin-top: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.viewLink {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: white;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 15px var(--color-primary-glow);
+}
+
+.viewLink:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 100%
+  );
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--color-primary-glow);
+}
+
+/* Form Section */
+.formSection {
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Help Section */
+.helpSection {
+  background: linear-gradient(
+    135deg,
+    var(--color-dark-surface) 0%,
+    var(--color-dark-elevated) 100%
+  );
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  border: 1px solid rgba(192, 192, 192, 0.1);
+}
+
+.helpTitle {
+  font-size: 1.2rem;
+  color: var(--color-silver-light);
+  margin-bottom: var(--spacing-md);
+  font-weight: 600;
+}
+
+.helpList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.helpList li {
+  padding: var(--spacing-sm) 0;
+  color: var(--color-silver);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  position: relative;
+  padding-left: var(--spacing-lg);
+}
+
+.helpList li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.helpLink {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.helpLink:hover {
+  color: var(--color-primary-light);
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .container {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .viewLinks {
+    flex-direction: column;
+  }
+
+  .viewLink {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Mobile (320px and below) */
+@media (max-width: 320px) {
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .container {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .helpSection {
+    padding: var(--spacing-md);
+  }
+
+  .helpList li {
+    font-size: 0.85rem;
+  }
+}
+
+/* Accessibility: High contrast mode */
+@media (prefers-contrast: high) {
+  .title {
+    font-weight: 800;
+  }
+
+  .viewLink {
+    border: 2px solid var(--color-primary-dark);
+  }
+
+  .helpList li::before {
+    font-weight: 900;
+  }
+}
+
+/* Accessibility: Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .viewLink {
+    transition: none;
+  }
+}
