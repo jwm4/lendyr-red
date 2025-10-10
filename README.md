@@ -237,7 +237,6 @@ This is a demonstration application with the following limitations:
 
 Potential features for learning exercises:
 
-- Transaction history
 - Account statements
 - Bill payment functionality
 - Multi-factor authentication
