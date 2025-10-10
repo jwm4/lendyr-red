@@ -34,7 +34,7 @@ Lendyr Red is a demonstration web application for Lendyr, a fictional financial 
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/jwm4/lendyr-red.git
 cd lendyr-red
 ```
 
@@ -66,30 +66,64 @@ lendyr-red/
 ├── src/
 │   ├── components/       # Reusable UI components
 │   │   ├── AccountCard.jsx
+│   │   ├── AccountCard.module.css
 │   │   ├── ErrorMessage.jsx
+│   │   ├── ErrorMessage.module.css
 │   │   ├── Header.jsx
+│   │   ├── Header.module.css
+│   │   ├── Layout.jsx
+│   │   ├── Layout.module.css
 │   │   ├── LoginForm.jsx
+│   │   ├── LoginForm.module.css
+│   │   ├── Navigation.jsx
+│   │   ├── Navigation.module.css
 │   │   ├── SuccessMessage.jsx
-│   │   └── TransferForm.jsx
+│   │   ├── SuccessMessage.module.css
+│   │   ├── TransactionList.jsx
+│   │   ├── TransactionList.module.css
+│   │   ├── TransferForm.jsx
+│   │   └── TransferForm.module.css
 │   ├── data/            # Mock data for demo
 │   │   ├── mockAccounts.js
 │   │   └── mockCustomers.js
 │   ├── pages/           # Page-level components
+│   │   ├── AccountDetailsPage.jsx
+│   │   ├── AccountDetailsPage.module.css
+│   │   ├── AccountOverviewPage.jsx
+│   │   ├── AccountOverviewPage.module.css
 │   │   ├── DashboardPage.jsx
-│   │   └── LoginPage.jsx
+│   │   ├── DashboardPage.module.css
+│   │   ├── LoginPage.jsx
+│   │   ├── LoginPage.module.css
+│   │   ├── PlaceholderPage.jsx
+│   │   ├── PlaceholderPage.module.css
+│   │   ├── TransfersPage.jsx
+│   │   └── TransfersPage.module.css
 │   ├── services/        # Business logic layer
 │   │   ├── AccountService.js
 │   │   ├── AuthService.js
+│   │   ├── TransactionService.js
 │   │   └── TransferService.js
 │   ├── styles/          # Global styles and theme
 │   │   ├── global.css
 │   │   └── theme.css
 │   ├── utils/           # Utility functions
-│   │   └── formatCurrency.js
+│   │   ├── formatCurrency.js
+│   │   ├── roundToTwoDecimals.js
+│   │   └── validateAmount.js
 │   ├── App.jsx          # Root component with routing
 │   └── main.jsx         # Application entry point
 ├── public/              # Static assets
-└── package.json
+│   └── logo.png
+├── resources/           # Project resources
+│   └── lendyr_red_logo.png
+├── tests/               # Test files
+│   ├── integration/
+│   └── unit/
+├── dist/                # Build output
+├── package.json
+├── vite.config.js
+└── README.md
 ```
 
 ## Architecture
@@ -216,7 +250,7 @@ This is a demonstration project. Feel free to fork and modify for your own learn
 
 ## License
 
-This project is for educational purposes only.
+This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
 
 ## Disclaimer
 
