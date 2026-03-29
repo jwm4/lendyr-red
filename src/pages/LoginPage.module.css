@@ -6,6 +6,7 @@
   background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-neutral-900) 100%);
   position: relative;
   overflow: hidden;
+  perspective: 1000px;
 }
 
 .page::before {
@@ -26,12 +27,29 @@
   width: 100%;
   max-width: 450px;
   padding: var(--spacing-2xl);
-  background: linear-gradient(135deg, var(--color-dark-surface) 0%, var(--color-dark-elevated) 100%);
+  background: linear-gradient(180deg, var(--color-dark-elevated) 0%, var(--color-dark-surface) 100%);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg), 0 0 40px var(--color-primary-glow);
+  box-shadow:
+    var(--shadow-xl),
+    0 0 40px var(--color-primary-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(230, 57, 70, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   z-index: 1;
+  transform: translateZ(0);
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface-highlight);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .header {
@@ -43,16 +61,16 @@
   width: 120px;
   height: auto;
   margin: 0 auto var(--spacing-lg);
-  filter: drop-shadow(0 0 15px var(--color-primary-glow));
+  filter: drop-shadow(0 0 15px var(--color-primary-glow)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
   animation: pulse 3s ease-in-out infinite;
 }
 
 @keyframes pulse {
   0%, 100% {
-    filter: drop-shadow(0 0 15px var(--color-primary-glow));
+    filter: drop-shadow(0 0 15px var(--color-primary-glow)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
   }
   50% {
-    filter: drop-shadow(0 0 25px var(--color-primary-glow));
+    filter: drop-shadow(0 0 25px var(--color-primary-glow)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
   }
 }
 
@@ -66,6 +84,7 @@
   margin-bottom: var(--spacing-sm);
   text-transform: uppercase;
   letter-spacing: 2px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .subtitle {
@@ -73,6 +92,7 @@
   color: var(--color-silver);
   margin-bottom: 0;
   font-weight: 300;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .disclaimer {

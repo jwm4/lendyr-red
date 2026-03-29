@@ -70,12 +70,18 @@
   --radius-lg: 0.75rem;  /* 12px */
   --radius-full: 9999px;
 
-  /* Shadows - Enhanced with subtle glow effects */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  /* Shadows - Layered 3D depth system */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.15), 0 0 0 1px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.2), 0 0 0 1px rgb(0 0 0 / 0.05);
+  --shadow-xl: 0 20px 40px -10px rgb(0 0 0 / 0.4), 0 12px 20px -8px rgb(0 0 0 / 0.25), 0 0 0 1px rgb(0 0 0 / 0.05);
   --shadow-glow-red: 0 0 20px var(--color-primary-glow);
   --shadow-glow-subtle: 0 0 10px rgba(230, 57, 70, 0.15);
+
+  /* 3D surface lighting */
+  --surface-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 100%);
+  --surface-raised: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  --surface-inset: inset 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.2);
 
   /* Transitions */
   --transition-fast: 150ms ease-in-out;
