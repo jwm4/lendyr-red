@@ -13,11 +13,14 @@
   display: grid;
   grid-template-rows: auto auto 1fr;
   min-height: 100vh;
-  background: linear-gradient(
-    135deg,
-    var(--color-neutral-900) 0%,
-    var(--color-dark-bg) 100%
-  );
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(230, 57, 70, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 100%, rgba(230, 57, 70, 0.04) 0%, transparent 50%),
+    linear-gradient(
+      180deg,
+      var(--color-neutral-900) 0%,
+      var(--color-dark-bg) 100%
+    );
 }
 
 .main {

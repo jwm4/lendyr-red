@@ -1,8 +1,13 @@
 .header {
-  background: linear-gradient(135deg, var(--color-dark-bg) 0%, var(--color-dark-surface) 100%);
+  background: linear-gradient(180deg, var(--color-dark-surface) 0%, var(--color-dark-bg) 100%);
   border-bottom: 2px solid var(--color-primary);
-  box-shadow: var(--shadow-md), var(--shadow-glow-subtle);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    var(--shadow-glow-subtle),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
   position: relative;
+  z-index: 10;
 }
 
 .header::after {
@@ -34,12 +39,12 @@
 .logoImage {
   height: 50px;
   width: auto;
-  filter: drop-shadow(0 0 8px var(--color-primary-glow));
+  filter: drop-shadow(0 0 8px var(--color-primary-glow)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
   transition: filter var(--transition-base);
 }
 
 .logoImage:hover {
-  filter: drop-shadow(0 0 12px var(--color-primary-glow));
+  filter: drop-shadow(0 0 12px var(--color-primary-glow)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
 }
 
 .logoText {
@@ -52,6 +57,7 @@
   margin: 0;
   text-transform: uppercase;
   letter-spacing: 1px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
 }
 
 .userSection {
@@ -64,6 +70,7 @@
   color: var(--color-silver-light);
   font-size: var(--font-size-base);
   font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .logoutButton {
@@ -76,6 +83,9 @@
   transition: all var(--transition-fast);
   position: relative;
   overflow: hidden;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .logoutButton::before {
@@ -99,7 +109,15 @@
 
 .logoutButton:hover {
   color: white;
-  box-shadow: var(--shadow-glow-red);
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    var(--shadow-glow-red);
+  transform: translateY(-1px);
+}
+
+.logoutButton:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 /* Responsive adjustments */
